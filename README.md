@@ -1,52 +1,52 @@
 # Design and Performance Analysis of Reconfigurable Intelligent Surfaces for Indoor Wireless Communication
 
-## Project Overview
+B.Tech ECE major project | SRM Institute of Science and Technology
 
-This project focuses on the design and simulation of a 5.8 GHz, 1-bit Reconfigurable Intelligent Surface (RIS) for improving indoor wireless communication. The unit cell consists of copper patches on a Rogers RO4350B substrate, with a PIN diode used to control the reflection characteristics.
+**Target:** 5.8 GHz · 1-bit PIN-diode RIS · Ansys HFSS + MATLAB · 3 × 3 array · Simulation only
 
-Ansys HFSS is used for electromagnetic simulation, while MATLAB will be used for array-level modelling and performance analysis.
+## Project overview
 
-## Project Objectives
+This project investigates a reconfigurable intelligent surface for indoor wireless links. A copper-patch unit cell on Rogers RO4350B is switched between two reflection states. HFSS is used to characterize the magnitude and phase of the reflected field; MATLAB will use the resulting complex reflection coefficients in a small spherical-wave propagation model.
 
-- Design a 5.8 GHz RIS unit cell.
-- Achieve approximately 180° reflection phase separation between switching states.
-- Maintain low reflection loss.
-- Study the effect of different incident angles.
-- Develop a 3 × 3 RIS array model using MATLAB.
-- Compare conventional phase selection with angle-aware and loss-aware binary optimization.
+The design goal is approximately 180° reflection phase separation at 5.8 GHz with low loss in both states. The proposed research extension is angle-aware and loss-aware binary state selection, compared fairly with conventional phase selection and exhaustive search. Its novelty relative to published work and its performance remain to be established.
 
-## Software Requirements
+## Start here
 
-- Ansys Electronics Desktop Student 2025 R2.4
-- MATLAB
-- Git or GitHub Desktop
+| Resource | What it contains |
+| --- | --- |
+| [HANDOVER.md](HANDOVER.md) | Which HFSS files to open, validation checklist, and data export workflow |
+| [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) | CSV-verified results, limitations, and duplicate-file review |
+| [ROADMAP.md](ROADMAP.md) | Remaining tasks, priorities and acceptance criteria |
+| [02_HFSS_Models](02_HFSS_Models/) | Diagnostic, ideal and practical design versions |
+| [03_Simulation_Data](03_Simulation_Data/) | Preferred location for the 12 uploaded reflection CSV files |
+| [Screenshots](Screenshots/03_Screenshots/) | 39 supporting images and batch notes |
+| [Simulation_Results](Simulation_Results/) | Legacy copies of the eight diagnostic CSV files; preserved for history |
 
-## Current Project Status
+## Current status (18 December 2026)
 
-The practical PIN diode ON and OFF models have been designed and simulated. Additional diagnostic models using an ideal copper bridge and an open gap have also been successfully simulated.
+- Diagnostic copper-bridge ON and open-gap OFF models have been simulated, with magnitude and phase exported for Floquet Modes 1 and 2.
+- Ideal ON/OFF variants and practical PIN-diode variants V1–V4 are available. V4 is the latest numbered practical pair, not a validated final design.
+- At 5.8 GHz, the uploaded diagnostic Mode 2 data gives 62.16° phase separation; practical Mode 2 data gives 73.31°. Both practical magnitudes are above −1 dB in those exports. The exact practical version behind the CSVs has not been established.
+- The diagnostic Mode 2 sweep reaches 179.14° at 6.2 GHz, not at the specified 5.8 GHz.
+- A validated practical ON/OFF pair, angular response dataset, MATLAB implementation and indoor performance comparison are still pending.
+- Hardware fabrication, measurement and experimental validation are future work.
 
-At 5.8 GHz, the diagnostic models achieved a phase difference of 3.4181° for Mode 1 and 62.155° for Mode 2.
+## Software
 
-Both diagnostic simulations have converged successfully. Further optimization is required to achieve the desired phase difference at the operating frequency.
+- Ansys Electronics Desktop Student 2025 R2.4 (as used in the original project README; use a compatible version).
+- MATLAB for data processing and array modelling.
+- Git, GitHub Desktop or GitHub's website for collaboration.
 
-## Next Steps
+Download or clone the repository, copy the desired HFSS projects to a local working folder, and follow the [handover](HANDOVER.md). Saved solver results are not included in the current repository; re-solve as needed.
 
-1. Export the Mode 2 reflection phase and magnitude data from both diagnostic models.
-2. Calculate the circular phase difference across the 4–8 GHz frequency range.
-3. Identify the frequency providing the best phase separation and reflection magnitude.
-4. Optimize the unit-cell geometry for operation at 5.8 GHz.
-5. Investigate and validate the practical PIN diode implementation.
-6. Perform angular response simulations.
-7. Develop the MATLAB-based 3 × 3 RIS array model.
-8. Compare conventional, proposed and exhaustive-search optimization methods.
-9. Document the final simulation results.
+## Primary reference
 
-## Primary Reference
+*Design and SDR Validation of a 5.8 GHz 1-bit Reconfigurable Intelligent Surface With Optimized RF Choke.*
 
-Design and SDR Validation of a 5.8 GHz 1-bit Reconfigurable Intelligent Surface With Optimized RF Choke.
+DOI: [10.1109/ACCESS.2025.3624689](https://doi.org/10.1109/ACCESS.2025.3624689)
 
-DOI: 10.1109/ACCESS.2025.3624689
+Full literature review and final report will be added separately. Do not present the reference paper's measured performance as this project's results.
 
-## Project Scope
+## Collaboration
 
-The current project is simulation-based. Hardware fabrication and experimental validation are considered future work.
+Keep the original models, screenshots and raw CSVs. Make a new version or branch for every significant change, record the model version and simulation settings with each export, and use descriptive commit messages. Prefer the organized folders for new files. See [ROADMAP.md](ROADMAP.md) for the next work items.

@@ -1,0 +1,21 @@
+# AEDT temporary/lock files and ordinary generated solver output
+*.aedt.lock
+*.aedtresults/
+*.aedt.auto
+*.aedt.bak
+*.dmp
+
+# MATLAB autosave and generated caches
+*.asv
+slprj/
+codegen/
+
+# Operating-system / editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Keep source .aedt projects, raw CSV exports, scripts, figures,
+# intentionally named archives (.aedtz/.zip) and project documentation trackable.
