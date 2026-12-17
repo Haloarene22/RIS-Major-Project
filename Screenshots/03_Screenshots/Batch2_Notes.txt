@@ -1,0 +1,1 @@
+Earlier and unverified result plots are kept separate from diagnostic results because their project versions are not visible. V2 geometry is not confirmed to match V4. ON V4 convergence: 49 passes, delta S 0.0087473. Duplicate geometry and intermediate convergence screenshots omitted. Verify model versions before using plots in final comparisons.
