@@ -1,51 +1,39 @@
 # Remaining project roadmap
 
-Target submission: **20 December 2026** (guide's requested deadline). This is a proposed short-term plan, not a guarantee that every simulation will finish by that date. Prioritize a reproducible and honest simulation report over claiming an unverified target.
+Target submission: **20 December 2026**. Prioritize reproducible evidence and honest limitations over claiming an ideal switching result or unverified novelty.
 
-## Status checklist
+## Status (18 December)
 
-- [x] Create and iterate the HFSS unit cell.
-- [x] Simulate diagnostic bridge/open-gap states and export both mode reports.
-- [x] Create practical diode model variants and export an initial practical reflection dataset.
-- [x] Upload models, CSVs and supporting screenshots.
-- [x] Document CSV-derived baseline and handover.
-- [ ] Establish a matched, converged practical ON/OFF pair and record model metadata.
-- [ ] Optimize/validate 5.8 GHz response (or document the best attainable results and differences from the goal).
-- [ ] Export angular response at 5.8 GHz.
-- [ ] Implement the 3 × 3 spherical-wave MATLAB model.
-- [ ] Compare conventional, loss-aware, angle-aware and exhaustive methods on the same channel.
-- [ ] Complete report, citation checks and review material.
+- [x] Diagnostic and practical HFSS design iterations through V7.
+- [x] Four planned incidence angles, ON/OFF: eight runs reported converged.
+- [x] Upload raw CSVs, AEDT projects and angle-dependent consolidated tables.
+- [x] Document the 0° OFF mismatch and provisional screenshot marker, reference correction and limits.
+- [x] Supply MATLAB starter import/validation script (not yet run in MATLAB here).
+- [ ] Teammate runs import locally and implements array geometry / channel.
+- [ ] Compare conventional, loss-aware, angle-aware and exhaustive methods under same channel.
+- [ ] Produce figures, reproducible result tables, report and presentation.
+- [ ] Recover exact ten-mode OFF 0° CSV if practical (non-blocking).
 
-## Priority schedule
+## Suggested team split
 
-| Date / priority | Proposed responsibilities | Deliverable |
+| When | Aareen | MATLAB teammate |
 | --- | --- | --- |
-| 18 Dec — P0 | HFSS teammate: audit and re-export matched practical states; Aareen/MATLAB teammate: implement CSV import and preliminary normal-incidence array baseline in parallel | New documented raw CSV pair; MATLAB script skeleton and phase/magnitude plot |
-| 19 Dec — P1 | HFSS teammate: limited geometry tuning then angular sweep if time permits; MATLAB teammate: evaluate binary configurations and baseline comparisons | Confirmed 5.8 GHz table, angle-dependent dataset if completed, comparison figures |
-| 20 Dec — P0 | Team: reproduce results, check assumptions, assemble report/PPT and record limitations | Submission-ready evidence and remaining-work list |
+| 18 Dec / immediate | Share repo access if needed, verify source notes; prepare HFSS figures | Clone main, branch matlab-array, run import and build geometry/channel |
+| 19 Dec / P0 | Prepare unit-cell results and report methods | Complete 512-state enumeration, baselines, proposed method, target power results |
+| 19 Dec / P1 | Recover 0° OFF ten-mode CSV if available; do not re-tune V7 | Generate fixed-state and per-location upper-bound maps if time permits, note limitations |
+| 20 Dec / P0 | Joint review: verify figures and calculations, assemble submission | Rerun from clean checkout; commit scripts, config, results and figures |
 
-Suggested split is flexible; no teammate has been assigned without their agreement. Start with the existing [handover](HANDOVER.md), not a new unit cell from scratch. Confirm that HFSS can run on the participating computer.
+## MATLAB acceptance criteria
 
-## HFSS acceptance criteria
+See [MATLAB implementation guide](04_MATLAB_Simulation/README.md) for exact inputs, algorithm specifications, and tests.
 
-- Use identical model geometry, material and solver setup for both states except for the intentional switching impedance.
-- Document convergence, diode units, polarization and reference plane.
-- Prefer separation near 180° (screen ≥160°) with each co-polar magnitude ≥−1 dB at 5.8 GHz. If not reached, report actual values. Do not silently move the operating frequency.
-- For angular study, collect 0°, 15°, 30°, 45° at one clearly documented azimuth initially; verify propagating Floquet orders and mode identity.
+- Import the 5.8 GHz table and validate coefficient magnitude, phase and angle metadata.
+- Use exact spherical Tx–element and element–Rx distances and an explicit model convention; practical 10-mode target coefficients, no additional port phase correction.
+- Use only the characterized theta range and document the phi=0 approximation for a 3D grid. Do not silently extrapolate.
+- Use one common practical evaluation channel for each method and exhaustive search. Exact optimum >= any heuristic; compare all ON/OFF, angle-independent phase-only and magnitude-aware, angle-dependent phase-only (optional), angle-and-loss-aware.
+- Save 512 objective values and winning state, state convention, geometry, normalization, runtime and plots. No unsupported real-room absolute power or SNR.
+- Link any results to source input revision. If using the rounded marker, disclose it.
 
-## MATLAB implementation plan
+## Deadline fallback
 
-1. Read and align the raw frequency CSVs; verify units and calculate circular phase separation. At 5.8 GHz construct Gamma_ON and Gamma_OFF = 10^(dB/20) × exp(j × phase_rad). Use actual exports, not assumed unit reflection or ideal 180° separation, for the practical model.
-2. Define a 3 × 3 planar RIS with the verified unit-cell pitch, transmitter and receiver positions, wavelength and a common phase convention. Form the per-element spherical-wave term using exact Tx→element and element→Rx distances. Document any direct path, pattern, path-loss normalization and assumptions, including neglected room multipath and element coupling.
-3. Compute a conventional phase-only binary configuration, a magnitude-aware configuration (using actual amplitudes), and an angle-aware/loss-aware configuration if valid angle data are available. To isolate effects, use consistent geometry, polarization, input power and objective across methods. Include an angle-independent practical baseline.
-4. Enumerate all 2^9 = 512 configurations as the exact reference for the chosen objective and model. Check that any heuristic's objective cannot exceed exhaustive search under identical assumptions; if it does, debug the definitions.
-5. Plot normalized received power at a selected target and optionally over an indoor receiver grid. Keep fixed-state coverage (one configuration retained across the grid) separate from per-location optimized upper-bound maps. Do not report absolute dBm or coverage improvement in a real room without a calibrated model.
-6. Save scripts, raw exports, figures and assumptions in a new organized MATLAB folder; record exact input versions. No MATLAB results exist in the repository at this audit.
-
-## Submission fallback
-
-If the practical optimization or angular simulations cannot be completed reliably by the deadline, report the verified diagnostic and preliminary practical values at 5.8 GHz, and demonstrate the small MATLAB model with those preliminary angle-independent coefficients. Label angle-aware analysis pending; a synthetic angle sensitivity example, if included, must be labelled synthetic rather than HFSS evidence. State the limitations in the abstract, figures and conclusions.
-
-## Research extension and future work
-
-The proposed angle- and loss-aware binary selection is a research direction, not yet demonstrated novelty. Review existing RIS unit-cell and near-field channel optimization literature, compare the precise objective and constraints, and document differences. A publishable claim requires verified data, fair baselines, reproducibility and a literature gap. Fabrication, bias-network design, SDR validation and larger arrays are future work.
+Complete one deterministic target-link comparison and exhaustive benchmark first. If room-grid coverage or the proposed heuristic is unfinished, report it as pending rather than claiming improvement. If the model does not show a benefit, report actual results. Larger arrays, full-wave finite-array validation, hardware fabrication and experimental measurements are future work.

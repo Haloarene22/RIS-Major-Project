@@ -1,8 +1,45 @@
 # Simulation results summary
 
-**Audit date:** 18 December 2026. Values below are calculated from the uploaded CSVs, not newly solved HFSS results. The 12 CSV files in [03_Simulation_Data](03_Simulation_Data/) contain 81 frequency points each from 4 to 8 GHz at 0.05 GHz intervals. The reports use diagonal Floquet S-parameters for Modes 1/2 (practical files: Mode 2).
+**Updated:** 18 December 2026. Current V7 figures are derived from HFSS reports and exported CSVs, not hardware measurements or newly solved models.
 
-## 1. Results at 5.8 GHz
+## Current V7 at 5.8 GHz — 10-mode angular characterization
+
+| Theta (phi = 0°) | ON magnitude (dB) | OFF magnitude (dB) | ON raw phase (°) | OFF raw phase (°) | Circular separation (°) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0° | −0.073104 | −2.356700* | −56.256296 | 150.422800* | 153.3209 |
+| 15° | −0.072884 | −2.466092 | −50.031644 | 160.159771 | 149.8086 |
+| 30° | −0.070465 | −2.894710 | −31.847447 | 178.756148 | 149.3964 |
+| 45° | −0.070042 | −3.851703 | −3.957885 | 147.549911 | 151.5078 |
+
+*0° OFF values are rounded screenshot markers for the ten-mode run. The uploaded 0° OFF CSVs are the original two-mode sweep (−2.353610 dB, 148.957477°), explicitly flagged in the full-sweep table. Original 0° two-mode V7 phase separation was 154.7460°. Do not conflate these results.*
+
+| Theta | ON final max delta S | OFF final max delta S |
+| ---: | ---: | ---: |
+| 0° | 0.0083013 | 0.014074 |
+| 15° | 0.010158 | 0.011362 |
+| 30° | 0.0093472 | 0.0094108 |
+| 45° | 0.009666 | 0.015509 |
+
+All eight runs reported convergence to max delta S <= 0.02 for three consecutive passes. The 45° OFF FreshMesh run used 30,079 elements after the prior mesh-limit failure. The repository contains AEDT project files and exported CSVs, not solved-result folders. These statements are based on the supplied screenshots.
+
+## Surface coefficients for MATLAB
+
+| Theta | Gamma ON (real + j imag) | Gamma OFF (real + j imag) |
+| ---: | --- | --- |
+| 0° | −0.877173 + j0.462467 | 0.762223 − j0.014904* |
+| 15° | −0.870003 + j0.475871 | 0.752565 + j0.019888 |
+| 30° | −0.847390 + j0.515593 | 0.716524 − j0.008939 |
+| 45° | −0.796818 + j0.590832 | 0.270751 − j0.581919 |
+
+Use full precision from [5.8 GHz data](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv). The de-embedding correction assumes the port is at the top of the air box and uses Gamma_surface = Gamma_port × exp(j × 2k0d cos(theta)), d = 14.965 mm, e^(-jkr) convention. The correction does not affect phase separation or amplitude at a given angle. Absolute cross-angle phases require consistent reference plane. See [provenance](03_Simulation_Data/04_V7_Angular_Characterization/README.md).
+
+**Interpretation:** 149.40–153.32° separation over the sampled angles, with roughly 98.3–98.4% ON same-mode power; OFF same-mode power falls from about 58.1% to 41.2%. This motivates angle/loss modeling but does not establish an optimization benefit. Same-mode power deficit is not necessarily absorption. The ideal 180°/low-loss target is not achieved. The V7 two-mode baseline sampled near 179.39° at 5.85 GHz, not the target 5.8 GHz.
+
+## Historical audit (pre-V7; preserved for comparison)
+
+**Earlier audit (before V6/V7 upload):** 18 December 2026. Values below are calculated from the uploaded CSVs, not newly solved HFSS results. The 12 CSV files in [03_Simulation_Data](03_Simulation_Data/) contain 81 frequency points each from 4 to 8 GHz at 0.05 GHz intervals. The reports use diagonal Floquet S-parameters for Modes 1/2 (practical files: Mode 2).
+
+### Historical results at 5.8 GHz
 
 | Dataset | ON magnitude (dB) | OFF magnitude (dB) | ON phase (°) | OFF phase (°) | Circular phase separation (°) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -14,7 +51,7 @@ Source folders: [Diagnostic ON](03_Simulation_Data/01_Diagnostic_ON/), [Diagnost
 
 Circular phase separation is the shortest angular distance, in [0°, 180°]. Formula: abs(mod(phi_ON − phi_OFF + 180, 360) − 180) in MATLAB. Reflection amplitude is 10^(magnitude_dB/20). These are co-polar reflection magnitudes, not measured link insertion loss.
 
-## 2. Frequency sweep findings
+### Historical frequency sweep findings
 
 | Dataset / criterion | Frequency (GHz) | Phase difference (°) | ON mag (dB) | OFF mag (dB) |
 | --- | ---: | ---: | ---: | ---: |
@@ -27,7 +64,7 @@ All rows are discrete sampled results, not interpolated extrema. Suggested scree
 
 **Interpretation:** Mode 2 is a promising starting polarization; ideal/diagnostic behavior near 6.2 GHz suggests the switching mechanism can provide strong phase contrast away from the target. The practical results are nonideal and must not be described as a final 180° RIS.
 
-## 3. Historical models and screenshot evidence
+### Historical models and screenshot evidence
 
 - The original README records successful diagnostic convergence; convergence should be checked again on the exact file/solution used for final exports.
 - Ideal V5 and practical V1–V4 are experimental iterations. V4 is latest by numbering but that alone does not establish best performance.
@@ -35,7 +72,7 @@ All rows are discrete sampled results, not interpolated extrema. Suggested scree
 - Earlier screenshots include trial phase and magnitude markers, geometry and convergence evidence. The [Batch2](Screenshots/03_Screenshots/Batch2_Notes.txt) and [Batch3](Screenshots/03_Screenshots/Batch3_Notes.txt) notes explicitly warn that some plot versions/state labels are unverified. A title labelled OFF is not proof of an OFF-state impedance. An earlier interpretation mixing an OFF-labelled V3 plot with a V2 ON result must not be used as a matched V2 result.
 - Before final reporting, re-solve and export matched ON/OFF files with settings and provenance. Check convergence, mode alignment, diode contact and topology, reference plane, cross-polarization and angular behavior.
 
-## 4. Repository inventory and duplicate review
+### Historical repository inventory and duplicate review
 
 The organized model folder contains 17 AEDT files: 2 diagnostic, 7 ideal, 6 practical experimental (V1–V3) and 2 practical latest (V4). There are six additional historical AEDT files in the root. The organized data directory contains 12 CSVs and the legacy directory contains eight diagnostic CSVs. The screenshots directory contains 39 images and two batch notes.
 
@@ -46,12 +83,10 @@ Exact duplicates identified by matching Git blob hashes:
 
 The two root diagnostic AEDT models have **different hashes** from the similarly named organized versions, so they are not byte-identical duplicates. The root initial `RIS_Unit_Cell.aedt` and `RIS_Unit_Cell_v2.aedt` also remain historical files. No models, CSVs or screenshots were deleted or relocated. Prefer organized paths for future work.
 
-## 5. What is not established
 
-- Final practical 5.8 GHz switching performance and reliable ON/OFF version mapping.
-- Angle-dependent reflection coefficients.
-- 3 × 3 array-level beam focusing or indoor coverage improvement.
-- Fabrication or experimental SDR/hardware verification.
-- Novelty relative to all prior publications.
+## Remaining work
 
-The MATLAB model can begin with the available practical CSV pair as a clearly labelled preliminary, angle-independent baseline, while validated data is collected separately.
+- MATLAB spherical-wave propagation, optimization results, finite-array/room assumptions and reproducibility.
+- Exact ten-mode 0° OFF CSV and project if recoverable; don't block preliminary MATLAB.
+- Comparison with relevant literature to support any novelty claim.
+- Hardware fabrication, bias network, SDR/experimental validation are future work.

@@ -2,51 +2,43 @@
 
 B.Tech ECE major project | SRM Institute of Science and Technology
 
-**Target:** 5.8 GHz · 1-bit PIN-diode RIS · Ansys HFSS + MATLAB · 3 × 3 array · Simulation only
+**5.8 GHz · 1-bit PIN-diode RIS · Ansys HFSS + MATLAB · 3 × 3 array · Simulation only**
 
-## Project overview
+## Start here — MATLAB teammate
 
-This project investigates a reconfigurable intelligent surface for indoor wireless links. A copper-patch unit cell on Rogers RO4350B is switched between two reflection states. HFSS is used to characterize the magnitude and phase of the reflected field; MATLAB will use the resulting complex reflection coefficients in a small spherical-wave propagation model.
+The V7 unit-cell characterization is complete for the planned four incidence angles (0°, 15°, 30°, 45°, phi = 0°). The next priority is the MATLAB spherical-wave model and binary-state optimization. **Do not restart from V4 or repeat the HFSS work just to begin MATLAB.**
 
-The design goal is approximately 180° reflection phase separation at 5.8 GHz with low loss in both states. The proposed research extension is angle-aware and loss-aware binary state selection, compared fairly with conventional phase selection and exhaustive search. Its novelty relative to published work and its performance remain to be established.
+1. Clone/download the latest `main` branch (repository access required).
+2. Read [HANDOVER.md](HANDOVER.md) and [MATLAB start guide](04_MATLAB_Simulation/README.md).
+3. Open MATLAB, change Current Folder to `04_MATLAB_Simulation`, and run `run_stage1_import`.
+4. Continue on a `matlab-array` branch following [ROADMAP.md](ROADMAP.md).
 
-## Start here
-
-| Resource | What it contains |
+| Resource | Purpose |
 | --- | --- |
-| [HANDOVER.md](HANDOVER.md) | Which HFSS files to open, validation checklist, and data export workflow |
-| [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) | CSV-verified results, limitations, and duplicate-file review |
-| [ROADMAP.md](ROADMAP.md) | Remaining tasks, priorities and acceptance criteria |
-| [02_HFSS_Models](02_HFSS_Models/) | Diagnostic, ideal and practical design versions |
-| [03_Simulation_Data](03_Simulation_Data/) | Preferred location for the 12 uploaded reflection CSV files |
-| [Screenshots](Screenshots/03_Screenshots/) | 39 supporting images and batch notes |
-| [Simulation_Results](Simulation_Results/) | Legacy copies of the eight diagnostic CSV files; preserved for history |
+| [MATLAB-ready 5.8 GHz CSV](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv) | Four angle rows, surface-referenced complex ON/OFF coefficients |
+| [Full sweep CSV](04_MATLAB_Simulation/Data/V7_Angular_FullSweep.csv) | 648 state/angle/frequency records, 4–8 GHz; check mode flag |
+| [V7 raw exports and provenance](03_Simulation_Data/04_V7_Angular_Characterization/README.md) | Original CSVs and known 0° OFF discrepancy |
+| [V7 HFSS models](02_HFSS_Models/05_Practical_V7_Models/) | Baseline, successful angular projects, separate unsuccessful run |
+| [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) | Current V7 results and historical comparisons |
+| [ROADMAP.md](ROADMAP.md) | Tasks, priorities, acceptance criteria |
 
 ## Current status (18 December 2026)
 
-- Diagnostic copper-bridge ON and open-gap OFF models have been simulated, with magnitude and phase exported for Floquet Modes 1 and 2.
-- Ideal ON/OFF variants and practical PIN-diode variants V1–V4 are available. V4 is the latest numbered practical pair, not a validated final design.
-- At 5.8 GHz, the uploaded diagnostic Mode 2 data gives 62.16° phase separation; practical Mode 2 data gives 73.31°. Both practical magnitudes are above −1 dB in those exports. The exact practical version behind the CSVs has not been established.
-- The diagnostic Mode 2 sweep reaches 179.14° at 6.2 GHz, not at the specified 5.8 GHz.
-- A validated practical ON/OFF pair, angular response dataset, MATLAB implementation and indoor performance comparison are still pending.
-- Hardware fabrication, measurement and experimental validation are future work.
+- V7 practical ON/OFF models: eight angular runs reported converged in HFSS with 10 modes, max delta S target 0.02, three consecutive passes.
+- At 5.8 GHz phase separation is 149.40–153.32° over the tested angles, not the ideal 180°. ON reflection magnitude is approximately −0.07 dB; OFF decreases from approximately −2.36 to −3.85 dB as angle increases.
+- The 0° ten-mode OFF screenshot marker is used provisionally in the 5.8 GHz table; the uploaded OFF 0° sweep is two-mode data and explicitly flagged. The separate 10-mode 0° OFF AEDT and solved-result folders were not supplied.
+- The surface reference correction assumes a 14.965 mm port-to-copper-top distance. The input data are already corrected; do not correct them twice.
+- MATLAB starter import/validation is supplied. The propagation model, optimization comparisons and figures are pending; no MATLAB performance results are claimed.
+- The proposed angle-aware, loss-aware binary optimization is a research direction; novelty and improvement versus baselines are not yet demonstrated. Hardware fabrication and experimental validation are future work.
 
-## Software
+## Software and collaboration
 
-- Ansys Electronics Desktop Student 2025 R2.4 (as used in the original project README; use a compatible version).
-- MATLAB for data processing and array modelling.
-- Git, GitHub Desktop or GitHub's website for collaboration.
+Ansys Electronics Desktop Student 2025 R2.4 was used for HFSS. MATLAB is required for the next stage; the provided import script uses base MATLAB. Git or GitHub Desktop can be used for collaboration. This repository contains project definitions and CSVs, not full solved-result folders.
 
-Download or clone the repository, copy the desired HFSS projects to a local working folder, and follow the [handover](HANDOVER.md). Saved solver results are not included in the current repository; re-solve as needed.
+Keep raw HFSS data unchanged. Work on a new branch, commit MATLAB source and reproducible result files, document assumptions, and review before merging. Earlier models/data remain in their original folders; see the results summary for historical evidence.
 
 ## Primary reference
 
-*Design and SDR Validation of a 5.8 GHz 1-bit Reconfigurable Intelligent Surface With Optimized RF Choke.*
+*Design and SDR Validation of a 5.8 GHz 1-bit Reconfigurable Intelligent Surface With Optimized RF Choke.* DOI: [10.1109/ACCESS.2025.3624689](https://doi.org/10.1109/ACCESS.2025.3624689).
 
-DOI: [10.1109/ACCESS.2025.3624689](https://doi.org/10.1109/ACCESS.2025.3624689)
-
-Full literature review and final report will be added separately. Do not present the reference paper's measured performance as this project's results.
-
-## Collaboration
-
-Keep the original models, screenshots and raw CSVs. Make a new version or branch for every significant change, record the model version and simulation settings with each export, and use descriptive commit messages. Prefer the organized folders for new files. See [ROADMAP.md](ROADMAP.md) for the next work items.
+Do not present the reference paper's measured performance as this project's results.
