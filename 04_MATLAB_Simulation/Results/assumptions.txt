@@ -1,0 +1,21 @@
+RIS SIMULATION ASSUMPTIONS
+
+Frequency: 5800000000 Hz
+Speed of light: 299792458 m/s
+Wavenumber: 121.559011273198 rad/m
+Element spacing: 0.0280 m
+Number of elements: 9
+Transmitter: [-1.000 0.000 2.000] m
+Receiver: [0.700 0.000 2.000] m
+State convention: 1=ON, 0=OFF
+Alpha grid samples: 360
+Exhaustive configurations: 512
+Incidence support: 0 to 45 degrees
+Reflection data: V7 angular 5.8 GHz
+0 degree OFF marker: rounded/provisional screenshot value
+Gamma coefficients: already surface-referenced
+No second reference correction applied.
+No direct path, multipath or mutual coupling.
+Azimuth-independent TM response approximation.
+Power is relative, not calibrated received power.
+Geometry is a suggested test setup, not a measured room.

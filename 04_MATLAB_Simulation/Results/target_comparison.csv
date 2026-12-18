@@ -1,0 +1,8 @@
+method,bit_vector,normalized_target_power,gap_to_optimum_dB,runtime_seconds,candidate_count
+All ON,111111111,1,0,0.0003467,1
+All OFF,000000000,0.534242348658921,-2.72261689021647,0.0002334,1
+Conventional phase-only,111111111,1,0,0.0157145,360
+Angle-independent loss-aware,111111111,1,0,0.0134385,360
+Angle-aware phase-only,111111111,1,0,0.013271,360
+Angle-and-loss-aware,111111111,1,0,0.0136524,360
+Exhaustive optimum,111111111,1,0,0.0173816,512
