@@ -17,18 +17,18 @@ The V7 unit-cell characterization is complete for the planned four incidence ang
 | --- | --- |
 | [MATLAB-ready 5.8 GHz CSV](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv) | Four angle rows, surface-referenced complex ON/OFF coefficients |
 | [Full sweep CSV](04_MATLAB_Simulation/Data/V7_Angular_FullSweep.csv) | 648 state/angle/frequency records, 4–8 GHz; check mode flag |
-| [V7 raw exports and provenance](03_Simulation_Data/04_V7_Angular_Characterization/README.md) | Original CSVs and known 0° OFF discrepancy |
+| [V7 raw exports and provenance](03_Simulation_Data/04_V7_Angular_Characterization/README.md) | Original CSVs and resolved 0° OFF discrepancy |
 | [V7 HFSS models](02_HFSS_Models/05_Practical_V7_Models/) | Baseline, successful angular projects, separate unsuccessful run |
 | [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) | Current V7 results and historical comparisons |
 | [ROADMAP.md](ROADMAP.md) | Tasks, priorities, acceptance criteria |
 
-## Current status (18 December 2026)
+## Current status (19 December 2026)
 
 - V7 practical ON/OFF models: eight angular runs reported converged in HFSS with 10 modes, max delta S target 0.02, three consecutive passes.
-- At 5.8 GHz phase separation is 149.40–153.32° over the tested angles, not the ideal 180°. ON reflection magnitude is approximately −0.07 dB; OFF decreases from approximately −2.36 to −3.85 dB as angle increases.
-- The 0° ten-mode OFF screenshot marker is used provisionally in the 5.8 GHz table; the uploaded OFF 0° sweep is two-mode data and explicitly flagged. The separate 10-mode 0° OFF AEDT and solved-result folders were not supplied.
+- At 5.8 GHz phase separation is 149.40–151.51° over the tested angles, not the ideal 180°. ON reflection magnitude is approximately −0.07 dB; OFF decreases from approximately −2.35 to −3.85 dB as angle increases.
+- The verified OFF 0° ten-mode repeat AEDT and full-precision CSVs are now archived; both datasets are updated. All 648 sweep records use ten modes. Solved-result folders were not supplied.
 - The surface reference correction assumes a 14.965 mm port-to-copper-top distance. The input data are already corrected; do not correct them twice.
-- MATLAB starter import/validation is supplied. The propagation model, optimization comparisons and figures are pending; no MATLAB performance results are claimed.
+- MATLAB work is on the teammate's branch; rerun with the updated input. Prioritize separate ideal and realistic spherical-wave models under matched geometry and normalization, then coverage across receiver positions. No new MATLAB results claimed here.
 - The proposed angle-aware, loss-aware binary optimization is a research direction; novelty and improvement versus baselines are not yet demonstrated. Hardware fabrication and experimental validation are future work.
 
 ## Software and collaboration

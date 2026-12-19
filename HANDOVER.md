@@ -1,8 +1,8 @@
-# Team handover — 18 December 2026
+# Team handover — 19 December 2026
 
 ## Responsibilities and immediate next step
 
-Aareen has completed the planned V7 HFSS runs and uploaded their models and exports. The teammate's next task is MATLAB modelling and optimization, not new HFSS geometry tuning. Confirm repository access with Aareen (private repository) before starting; no access permissions have been changed.
+Aareen has completed the planned V7 HFSS runs and uploaded their models and exports. The next task is separate ideal and realistic MATLAB channel comparisons under matched geometry and multi-position coverage, not new HFSS geometry tuning. Merge the latest main into the working branch before rerunning. Confirm repository access with Aareen (private repository) before starting; no access permissions have been changed.
 
 1. Clone or download latest `main`. If using ZIP, extract it to a writable folder. For collaboration, clone or use GitHub Desktop and create a branch called `matlab-array`.
 2. Open MATLAB and set Current Folder to `04_MATLAB_Simulation`.
@@ -12,8 +12,8 @@ Aareen has completed the planned V7 HFSS runs and uploaded their models and expo
 ## Required input
 
 - [V7_Angular_5p8GHz_MATLAB.csv](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv): primary input (four rows); columns `theta_deg`, `on_gamma_real`, `on_gamma_imag`, `off_gamma_real`, `off_gamma_imag` contain the surface coefficients.
-- [V7_Angular_FullSweep.csv](04_MATLAB_Simulation/Data/V7_Angular_FullSweep.csv): use for frequency plots, not as the consistent 10-mode 0° OFF dataset. Filter `primary_10mode_data == 1` for consistent data.
-- [Raw export notes](03_Simulation_Data/04_V7_Angular_Characterization/README.md): exact file provenance. The 0° OFF ten-mode screenshot marker (−2.3567 dB, 150.4228° at the port) is rounded and provisional. Recover the true CSV pair when feasible, but don't block MATLAB.
+- [V7_Angular_FullSweep.csv](04_MATLAB_Simulation/Data/V7_Angular_FullSweep.csv): use for frequency plots; all 648 records now use ten modes.
+- [Raw export notes](03_Simulation_Data/04_V7_Angular_Characterization/README.md): exact file provenance. The exact verified 0° OFF ten-mode repeat (−2.34967613844056 dB, 153.798250838777° port phase) replaces the earlier provisional marker. Preserve old results as historical.
 - [V7 models](02_HFSS_Models/05_Practical_V7_Models/): project files (no saved solver result folders). The failed OFF 45° run is clearly separated from FreshMesh.
 
 ## Fixed project parameters
@@ -28,8 +28,8 @@ Aareen has completed the planned V7 HFSS runs and uploaded their models and expo
 ## What to deliver
 
 1. Reproducible parameterized spherical-wave 3 × 3 channel and documented coordinates.
-2. Fixed-state comparisons (all ON, all OFF), conventional phase-only, loss-aware angle-independent, angle-aware phase-only (optional ablation), angle-and-loss-aware method and exhaustive 512-state benchmark.
-3. Evaluate every selected configuration under the SAME practical angle-dependent model; report the objective and normalize consistently. Report exhaustive optimality gap, computation time/number of evaluated states, and representative normalized power plots.
+2. First compare separate ideal lossless 1-bit (+1/−1) and realistic complex-reflection models under identical geometry and common normalization. Only after that, fixed-state comparisons (all ON, all OFF), conventional phase-only, loss-aware angle-independent, angle-aware phase-only (optional ablation), angle-and-loss-aware method and exhaustive 512-state benchmark.
+3. For practical algorithm comparisons only, evaluate every selected configuration under the SAME practical angle-dependent model; report the objective and normalize consistently. Report exhaustive optimality gap, computation time/number of evaluated states, and representative normalized power plots.
 4. Distinguish fixed configuration coverage maps from per-receiver re-optimized upper bounds. No calibrated real-room dBm or SNR claims without the required link and noise model.
 5. Save scripts, output tables, figures, a short results note and assumptions. Update [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) only after running reproducible MATLAB tests.
 

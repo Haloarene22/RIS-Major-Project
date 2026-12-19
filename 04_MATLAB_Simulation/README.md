@@ -10,7 +10,7 @@ run_stage1_import
 
 The starter checks the four angle rows, units, magnitude, complex coefficients, reference correction and phase separation. It leaves the imported table T, theta_deg, Gamma_ON and Gamma_OFF in your workspace. It does not solve the propagation or optimization problem. Base MATLAB only; the author checked numerical identities independently but did not execute MATLAB on this machine.
 
-Use [Data/V7_Angular_5p8GHz_MATLAB.csv](Data/V7_Angular_5p8GHz_MATLAB.csv). The 0° OFF marker is rounded/provisional. Do not overwrite the raw CSVs or reapply de-embedding. Full sweep file is for frequency plots; OFF 0° is two-mode and flagged.
+Use [Data/V7_Angular_5p8GHz_MATLAB.csv](Data/V7_Angular_5p8GHz_MATLAB.csv). The 0° OFF exact ten-mode CSV is now verified (19 December); merge latest main and rerun results previously produced using the provisional input. Do not overwrite raw CSVs or reapply de-embedding. All 648 full sweep records now use ten modes. Guide priority: separate ideal lossless +1/−1 and realistic HFSS channel comparison with common geometry/normalization, across receiver locations, before further optimization methods.
 
 ## 1. Geometry and channel
 
@@ -54,7 +54,7 @@ Start with a target-link example first. For a coverage grid, distinguish a singl
 - Repeated runs give identical deterministic configurations/powers (timing may vary).
 - Independent exhaustive loop or vectorized cross-check agrees; proposed and baseline evaluated powers <= exhaustive plus numerical tolerance.
 - For a one-element test, best no-direct-path power uses the larger amplitude; for identical ON/OFF coefficients, all configurations have equal objective.
-- Fixed normalization, no fabricated values; record the 0° OFF provisional source.
+- Fixed normalization, no fabricated values; record the input revision.
 - Run from a clean checkout, commit scripts/results and send Aareen the branch/commit. Do not commit MATLAB autosave, temporary files or ordinary solver caches.
 
 See [handover](../HANDOVER.md) and [roadmap](../ROADMAP.md).

@@ -1,39 +1,39 @@
 # Simulation results summary
 
-**Updated:** 18 December 2026. Current V7 figures are derived from HFSS reports and exported CSVs, not hardware measurements or newly solved models.
+**Updated:** 19 December 2026. Current V7 figures are derived from HFSS reports and exported CSVs, not hardware measurements or newly solved models.
 
 ## Current V7 at 5.8 GHz — 10-mode angular characterization
 
 | Theta (phi = 0°) | ON magnitude (dB) | OFF magnitude (dB) | ON raw phase (°) | OFF raw phase (°) | Circular separation (°) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0° | −0.073104 | −2.356700* | −56.256296 | 150.422800* | 153.3209 |
+| 0° | −0.073104 | −2.349676 | −56.256296 | 153.798251 | 149.9455 |
 | 15° | −0.072884 | −2.466092 | −50.031644 | 160.159771 | 149.8086 |
 | 30° | −0.070465 | −2.894710 | −31.847447 | 178.756148 | 149.3964 |
 | 45° | −0.070042 | −3.851703 | −3.957885 | 147.549911 | 151.5078 |
 
-*0° OFF values are rounded screenshot markers for the ten-mode run. The uploaded 0° OFF CSVs are the original two-mode sweep (−2.353610 dB, 148.957477°), explicitly flagged in the full-sweep table. Original 0° two-mode V7 phase separation was 154.7460°. Do not conflate these results.*
+The exact 0° OFF ten-mode repeat CSVs and AEDT have now been received. The earlier two-mode CSVs and rounded ten-mode screenshot markers are historical and preserved separately from the current consolidated dataset.
 
 | Theta | ON final max delta S | OFF final max delta S |
 | ---: | ---: | ---: |
-| 0° | 0.0083013 | 0.014074 |
+| 0° | 0.0083013 | 0.0086405 |
 | 15° | 0.010158 | 0.011362 |
 | 30° | 0.0093472 | 0.0094108 |
 | 45° | 0.009666 | 0.015509 |
 
-All eight runs reported convergence to max delta S <= 0.02 for three consecutive passes. The 45° OFF FreshMesh run used 30,079 elements after the prior mesh-limit failure. The repository contains AEDT project files and exported CSVs, not solved-result folders. These statements are based on the supplied screenshots.
+All eight runs reported convergence to max delta S <= 0.02 for three consecutive passes. The new 0° OFF repeat converged in 54 passes at 49,051 elements. The 45° OFF FreshMesh run used 30,079 elements after the prior mesh-limit failure. The repository contains AEDT project files and exported CSVs, not solved-result folders. These statements are based on the supplied screenshots.
 
 ## Surface coefficients for MATLAB
 
 | Theta | Gamma ON (real + j imag) | Gamma OFF (real + j imag) |
 | ---: | --- | --- |
-| 0° | −0.877173 + j0.462467 | 0.762223 − j0.014904* |
+| 0° | −0.877173 + j0.462467 | 0.762394 + j0.030025 |
 | 15° | −0.870003 + j0.475871 | 0.752565 + j0.019888 |
 | 30° | −0.847390 + j0.515593 | 0.716524 − j0.008939 |
 | 45° | −0.796818 + j0.590832 | 0.270751 − j0.581919 |
 
 Use full precision from [5.8 GHz data](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv). The de-embedding correction assumes the port is at the top of the air box and uses Gamma_surface = Gamma_port × exp(j × 2k0d cos(theta)), d = 14.965 mm, e^(-jkr) convention. The correction does not affect phase separation or amplitude at a given angle. Absolute cross-angle phases require consistent reference plane. See [provenance](03_Simulation_Data/04_V7_Angular_Characterization/README.md).
 
-**Interpretation:** 149.40–153.32° separation over the sampled angles, with roughly 98.3–98.4% ON same-mode power; OFF same-mode power falls from about 58.1% to 41.2%. This motivates angle/loss modeling but does not establish an optimization benefit. Same-mode power deficit is not necessarily absorption. The ideal 180°/low-loss target is not achieved. The V7 two-mode baseline sampled near 179.39° at 5.85 GHz, not the target 5.8 GHz.
+**Interpretation:** 149.40–151.51° separation over the sampled angles, with roughly 98.3–98.4% ON same-mode power; OFF same-mode power falls from about 58.2% to 41.2%. This motivates angle/loss modeling but does not establish an optimization benefit. Same-mode power deficit is not necessarily absorption. The ideal 180°/low-loss target is not achieved. The V7 two-mode baseline sampled near 179.39° at 5.85 GHz, not the target 5.8 GHz.
 
 ## Historical audit (pre-V7; preserved for comparison)
 
@@ -87,6 +87,6 @@ The two root diagnostic AEDT models have **different hashes** from the similarly
 ## Remaining work
 
 - MATLAB spherical-wave propagation, optimization results, finite-array/room assumptions and reproducibility.
-- Exact ten-mode 0° OFF CSV and project if recoverable; don't block preliminary MATLAB.
+- Completed: exact ten-mode 0° OFF CSVs and project; rerun MATLAB results using updated input revision. No new MATLAB results claimed.
 - Comparison with relevant literature to support any novelty claim.
 - Hardware fabrication, bias network, SDR/experimental validation are future work.

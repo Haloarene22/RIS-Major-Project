@@ -1,5 +1,5 @@
 # V7 HFSS — remaining normal-incidence OFF verification
-Status: OPEN. This is an HFSS-only audit and repeat/export checklist. No new solver result is claimed.
+Status: COMPLETE (19 December 2026). User's repeated simulation and supplied project/CSV files checked; no HFSS solver was executed here. The historical checklist below is retained for traceability.
 
 ## Evidence checked
 The existing OFF 0° CSV files `Practical_OFF_V7_Magnitude(3).csv` and `Practical_OFF_V7_Phase(3).csv` are byte-identical to the original two-mode CSV pair (SHA-256 magnitude a5de957be53f690d65105d477e630d61c1c98b7a260ecdcce1f5381f55e9306b, phase b3ca5e3ac9d9233f5dbcb5ed6ab233f12ded9f04e58b535fdbe4bbeeb880daae). They cannot verify the ten-mode result.
@@ -23,3 +23,12 @@ The saved AEDT projects were inspected: OFF normal-incidence baseline has two Fl
 
 ## Handover
 Once actual exports arrive, check mode/angle/provenance, compare 5.8 GHz values and regenerate both consolidated datasets from exact CSVs without double de-embedding. Existing four-angle input remains provisional until then; do not silently substitute the two-mode CSV. No new optimization methods or MATLAB code changes are part of this HFSS task. MATLAB teammate owns separate ideal (+1/-1) and realistic channel comparisons and coverage. Fabrication-specific diode/bias redesign is a later separate model revision, not part of normal-incidence data verification.
+
+## Completed repeat — 19 December 2026
+
+- Project: `RIS_Unit_Cell_Practical_OFF_V7_Theta00_10Modes_Verified.aedt` (saved settings checked: four secondary pairs and Floquet port all theta/phi 0°, ten modes; TE00/TM00 refinement only; no de-embedding; parallel 5 kΩ and 0.15 pF; adaptive 5.8 GHz, max delta S 0.02; 81-point 4–8 GHz sweep).
+- User supplied convergence screenshot: 54 passes, final ΔS 0.0086405, three consecutive converged passes, 49,051 solved elements.
+- Both new CSVs have 81 matching frequency samples, Mode 2 diagonal reflection; 5.8 GHz exactly matches rounded plot markers.
+- OFF: −2.34967613844056 dB, port phase 153.798250838777°; surface phase 2.2552627893578574°, Gamma=0.7623943505693264+j0.030024692182558772 assuming d=14.965 mm. ON/OFF circular phase separation=149.9454535486159°. Same-mode reflected power=58.21466279206823%.
+- Consolidated target and full sweep replaced only normal-incidence OFF values/metadata. All 648 records now use ten modes. Prior raw data retained. New project and CSV byte hashes checked against original uploads before commit. No solver result directory supplied. Not fabrication validation.
+- MATLAB teammate: merge latest main into working branch, rerun ideal versus realistic comparison and coverage, record input revision; previous plots/results used earlier dataset.

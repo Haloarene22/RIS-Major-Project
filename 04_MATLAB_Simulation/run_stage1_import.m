@@ -29,6 +29,10 @@ sep = abs(mod(T.on_phase_port_deg-T.off_phase_port_deg+180,360)-180);
 assert(all(abs(sep-T.phase_separation_deg)<1e-8), 'Phase separation inconsistency.');
 disp(T(:,{'theta_deg','on_magnitude_dB','off_magnitude_dB','phase_separation_deg','off_source'}));
 fprintf('Stage 1 import validated: %d angles, %g GHz.\n',height(T),T.frequency_GHz(1));
-warning('V7:ProvisionalOFF0','0-degree OFF data are rounded 10-mode screenshot markers; see provenance.');
+if ~strcmp(string(T.off_source(1)),"CSV")
+    warning('V7:ProvisionalOFF0','0-degree OFF data are not exact CSV values; see provenance.');
+else
+    disp('0-degree OFF source: exact verified ten-mode CSV (see provenance).');
+end
 disp('Gamma_ON and Gamma_OFF are already surface-referenced. Do not correct twice.');
 % Continue with geometry and state selection on your own branch.
