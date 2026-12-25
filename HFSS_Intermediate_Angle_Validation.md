@@ -1,5 +1,7 @@
 # V7 intermediate-angle validation — 25 December 2026
 
+> **Later update:** [Raw CSV and AEDT verification](HFSS_Intermediate_Angle_CSV_Verification.md) is now complete for the preferred four extra runs. This original screenshot-based report is retained for provenance.
+
 ## Purpose and provenance
 
 Validate the original 0°, 15°, 30°, 45° complex-coefficient interpolation at independent 22.5° and 37.5° samples. All new magnitude/phase values are transcribed from the supplied HFSS `Setup1 : Sweep` markers at 5.8 GHz (rounded to four decimals), not raw CSV exports. The original four rows are full-precision CSV data. The new AEDT definitions, raw full sweep CSVs and solver results were not supplied; 10 modes, phi=0°, TM00 Mode 2, unchanged V7 geometry/diode, and 14.965 mm port-to-surface distance are assumed from the run plan and should be confirmed from those files. All runs shown are unit-cell simulations, not measured hardware.

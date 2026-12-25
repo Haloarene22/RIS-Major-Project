@@ -4,7 +4,11 @@ B.Tech ECE major project | SRM Institute of Science and Technology
 
 **5.8 GHz · 1-bit PIN-diode RIS · Ansys HFSS + MATLAB · 3 × 3 array · Simulation only**
 
-## Update — 25 December 2026: intermediate angles
+## Raw CSV and AEDT verification — 25 December 2026 (later update)
+
+The intermediate-angle raw exports and seven AEDT definitions are now archived. All preferred 22.5°/37.5° results agree with the screenshots. Use [V7_Angular_5p8GHz_6Angles_MATLAB.csv](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_6Angles_MATLAB.csv) and [V7_Angular_FullSweep_6Angles.csv](04_MATLAB_Simulation/Data/V7_Angular_FullSweep_6Angles.csv) for the full-precision six-angle extension (972 sweep rows). The [four-angle baseline](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv) remains unchanged for independent holdout testing and reproducibility. See [raw verification note](HFSS_Intermediate_Angle_CSV_Verification.md) for settings and errors. The earlier screenshot-derived six-angle CSV and report remain historical. No new MATLAB or hardware results are claimed.
+
+## Earlier update — 25 December 2026: intermediate angles
 
 The 22.5° and 37.5° ON/OFF simulations have converged, with an additional 37.5° OFF verification at target Delta S=0.015. New results are screenshot-derived pending raw exports and AEDT files. See [validation report](HFSS_Intermediate_Angle_Validation.md), [six-angle provisional CSV](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_6Angles_Preliminary.csv) and [screenshots](Screenshots/03_Screenshots/V7_Intermediate_Validation/). Original four-angle and full-sweep datasets remain unchanged for reproducibility. OFF interpolation at 37.5° differs by ~1.405 dB and 14.77°; further angular consistency checks are needed. No new MATLAB simulation or hardware validation claimed.
 

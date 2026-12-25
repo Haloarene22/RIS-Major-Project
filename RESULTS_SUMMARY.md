@@ -2,7 +2,22 @@
 
 **Updated:** 19 December 2026. Current V7 figures are derived from HFSS reports and exported CSVs, not hardware measurements or newly solved models.
 
-## Update — 25 December 2026: intermediate angles
+## Raw CSV and AEDT verification — 25 December 2026 (later update)
+
+The intermediate-angle raw exports and seven AEDT definitions are now archived. All preferred 22.5°/37.5° results agree with the screenshots. Use [V7_Angular_5p8GHz_6Angles_MATLAB.csv](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_6Angles_MATLAB.csv) and [V7_Angular_FullSweep_6Angles.csv](04_MATLAB_Simulation/Data/V7_Angular_FullSweep_6Angles.csv) for the full-precision six-angle extension (972 sweep rows). The [four-angle baseline](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_MATLAB.csv) remains unchanged for independent holdout testing and reproducibility. See [raw verification note](HFSS_Intermediate_Angle_CSV_Verification.md) for settings and errors. The earlier screenshot-derived six-angle CSV and report remain historical. No new MATLAB or hardware results are claimed.
+
+### Full-precision six-angle table
+
+| Theta (deg) | ON dB | OFF dB | ON port phase (deg) | OFF port phase (deg) | Circular separation (deg) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | -0.073104 | -2.349676 | -56.256296 | 153.798251 | 149.945454 |
+| 15 | -0.072884 | -2.466092 | -50.031644 | 160.159771 | 149.808584 |
+| 22.5 | -0.070715 | -2.639328 | -42.329781 | 164.921841 | 152.748378 |
+| 30 | -0.070465 | -2.894710 | -31.847447 | 178.756148 | 149.396405 |
+| 37.5 | -0.069520 | -3.397698 | -18.852420 | 178.489730 | 162.657851 |
+| 45 | -0.070042 | -3.851703 | -3.957885 | 147.549911 | 151.507796 |
+
+## Earlier update — 25 December 2026: intermediate angles
 
 The 22.5° and 37.5° ON/OFF simulations have converged, with an additional 37.5° OFF verification at target Delta S=0.015. New results are screenshot-derived pending raw exports and AEDT files. See [validation report](HFSS_Intermediate_Angle_Validation.md), [six-angle provisional CSV](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_6Angles_Preliminary.csv) and [screenshots](Screenshots/03_Screenshots/V7_Intermediate_Validation/). Original four-angle and full-sweep datasets remain unchanged for reproducibility. OFF interpolation at 37.5° differs by ~1.405 dB and 14.77°; further angular consistency checks are needed. No new MATLAB simulation or hardware validation claimed.
 

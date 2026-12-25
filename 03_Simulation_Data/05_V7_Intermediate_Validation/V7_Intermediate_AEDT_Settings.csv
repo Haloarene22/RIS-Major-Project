@@ -1,0 +1,8 @@
+file,theta_deg,state,delta_s_target,floquet_modes,mode2_polarization,phi_deg,solution_frequency_GHz,reference_distance_mm,sweep_count
+RIS_Unit_Cell_Practical_OFF_V7_Theta22p5_FreshMesh.aedt,22.5,OFF,0.02,10,TM00,0,5.8,14.965,81
+RIS_Unit_Cell_Practical_ON_V7_Theta37p5_10Modes.aedt,37.5,ON,0.02,10,TM00,0,5.8,14.965,81
+RIS_Unit_Cell_Practical_OFF_V7_Theta22p5_10Modes.aedt,22.5,OFF,0.02,10,TM00,0,5.8,14.965,81
+RIS_Unit_Cell_Practical_OFF_V7_Theta37p5_Verification.aedt,37.5,OFF,0.015,10,TM00,0,5.8,14.965,81
+RIS_Unit_Cell_Practical_OFF_V7_Theta37p5_TightConvergence.aedt,37.5,OFF,0.01,10,TM00,0,5.8,14.965,81
+RIS_Unit_Cell_Practical_ON_V7_Theta22p5_10Modes.aedt,22.5,ON,0.02,10,TM00,0,5.8,14.965,81
+RIS_Unit_Cell_Practical_OFF_V7_Theta37p5_FreshMesh.aedt,37.5,OFF,0.02,10,TM00,0,5.8,14.965,81
