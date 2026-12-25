@@ -4,6 +4,10 @@ B.Tech ECE major project | SRM Institute of Science and Technology
 
 **5.8 GHz · 1-bit PIN-diode RIS · Ansys HFSS + MATLAB · 3 × 3 array · Simulation only**
 
+## Update — 25 December 2026: intermediate angles
+
+The 22.5° and 37.5° ON/OFF simulations have converged, with an additional 37.5° OFF verification at target Delta S=0.015. New results are screenshot-derived pending raw exports and AEDT files. See [validation report](HFSS_Intermediate_Angle_Validation.md), [six-angle provisional CSV](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_6Angles_Preliminary.csv) and [screenshots](Screenshots/03_Screenshots/V7_Intermediate_Validation/). Original four-angle and full-sweep datasets remain unchanged for reproducibility. OFF interpolation at 37.5° differs by ~1.405 dB and 14.77°; further angular consistency checks are needed. No new MATLAB simulation or hardware validation claimed.
+
 ## Start here — MATLAB teammate
 
 The V7 unit-cell characterization is complete for the planned four incidence angles (0°, 15°, 30°, 45°, phi = 0°). The next priority is the MATLAB spherical-wave model and binary-state optimization. **Do not restart from V4 or repeat the HFSS work just to begin MATLAB.**
@@ -22,7 +26,7 @@ The V7 unit-cell characterization is complete for the planned four incidence ang
 | [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) | Current V7 results and historical comparisons |
 | [ROADMAP.md](ROADMAP.md) | Tasks, priorities, acceptance criteria |
 
-## Current status (19 December 2026)
+## Four-angle baseline status (19 December 2026)
 
 - V7 practical ON/OFF models: eight angular runs reported converged in HFSS with 10 modes, max delta S target 0.02, three consecutive passes.
 - At 5.8 GHz phase separation is 149.40–151.51° over the tested angles, not the ideal 180°. ON reflection magnitude is approximately −0.07 dB; OFF decreases from approximately −2.35 to −3.85 dB as angle increases.

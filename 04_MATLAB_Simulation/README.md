@@ -1,5 +1,9 @@
 # MATLAB teammate — start here
 
+## Intermediate-angle update — 25 December 2026
+
+Keep the original four-angle input for independent holdout validation. An optional [six-angle preliminary input](Data/V7_Angular_5p8GHz_6Angles_Preliminary.csv) incorporates the rounded screenshot markers, including the 37.5° OFF 0.015 convergence repeat. Use it as a separate sensitivity study only; `run_stage1_import` still uses and checks four angles. See the [validation report](../HFSS_Intermediate_Angle_Validation.md) for errors and provenance. Do not present provisional values as full-precision exports.
+
 ## Quick start
 
 Clone/download the private repository from the latest main branch. Open MATLAB, set Current Folder to this directory, and run:

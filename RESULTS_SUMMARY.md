@@ -2,7 +2,22 @@
 
 **Updated:** 19 December 2026. Current V7 figures are derived from HFSS reports and exported CSVs, not hardware measurements or newly solved models.
 
-## Current V7 at 5.8 GHz — 10-mode angular characterization
+## Update — 25 December 2026: intermediate angles
+
+The 22.5° and 37.5° ON/OFF simulations have converged, with an additional 37.5° OFF verification at target Delta S=0.015. New results are screenshot-derived pending raw exports and AEDT files. See [validation report](HFSS_Intermediate_Angle_Validation.md), [six-angle provisional CSV](04_MATLAB_Simulation/Data/V7_Angular_5p8GHz_6Angles_Preliminary.csv) and [screenshots](Screenshots/03_Screenshots/V7_Intermediate_Validation/). Original four-angle and full-sweep datasets remain unchanged for reproducibility. OFF interpolation at 37.5° differs by ~1.405 dB and 14.77°; further angular consistency checks are needed. No new MATLAB simulation or hardware validation claimed.
+
+### Provisional six-angle table at 5.8 GHz
+
+| Theta (deg) | ON dB | OFF dB | ON port phase (deg) | OFF port phase (deg) | Circular separation (deg) | Source |
+|---:|---:|---:|---:|---:|---:|---|
+| 0 | -0.0731 | -2.3497 | -56.2563 | 153.7983 | 149.9455 | CSV |
+| 15 | -0.0729 | -2.4661 | -50.0316 | 160.1598 | 149.8086 | CSV |
+| 22.5 | -0.0707 | -2.6393 | -42.3298 | 164.9218 | 152.7484 | Screenshot |
+| 30 | -0.0705 | -2.8947 | -31.8474 | 178.7561 | 149.3964 | CSV |
+| 37.5 | -0.0695 | -3.3977 | -18.8524 | 178.4897 | 162.6579 | Screenshot |
+| 45 | -0.0700 | -3.8517 | -3.9579 | 147.5499 | 151.5078 | CSV |
+
+## Original four-angle V7 at 5.8 GHz — 10-mode angular characterization
 
 | Theta (phi = 0°) | ON magnitude (dB) | OFF magnitude (dB) | ON raw phase (°) | OFF raw phase (°) | Circular separation (°) |
 | ---: | ---: | ---: | ---: | ---: | ---: |

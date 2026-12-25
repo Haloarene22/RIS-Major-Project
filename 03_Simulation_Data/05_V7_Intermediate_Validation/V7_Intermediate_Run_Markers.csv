@@ -1,0 +1,6 @@
+theta_deg,phi_deg_assumed,frequency_GHz,floquet_modes_assumed,state,magnitude_dB_screenshot,phase_port_deg_screenshot,delta_s_target,delta_s_final,adaptive_passes,solved_elements,consecutive_passes,selection,source,screenshot_prefix
+22.5,0,5.8,10,ON,-0.0707,-42.3298,0.02,0.0091113,55,45444,3,preferred,rounded_HFSS_Sweep_marker,22p5_ON
+22.5,0,5.8,10,OFF,-2.6393,164.9218,0.02,0.019984,42,24427,3,preferred,rounded_HFSS_Sweep_marker,22p5_OFF
+37.5,0,5.8,10,ON,-0.0695,-18.8524,0.02,0.0086872,55,45434,3,preferred,rounded_HFSS_Sweep_marker,37p5_ON
+37.5,0,5.8,10,OFF,-3.3971,173.6515,0.02,0.018785,42,23794,3,historical,rounded_HFSS_Sweep_marker,37p5_OFF_original
+37.5,0,5.8,10,OFF,-3.3977,178.4897,0.015,0.010865,47,36505,3,preferred,rounded_HFSS_Sweep_marker,37p5_OFF_verified
